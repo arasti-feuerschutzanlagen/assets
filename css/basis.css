@@ -1,0 +1,65 @@
+/* ARASTI: eigene Stile des Nachbaus. Aenderungen hier, nicht in den Seiten-Dateien. */
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{overflow-x:hidden}
+[hidden]{display:none!important}
+.falle{position:absolute!important;left:-9999px}
+.nur-handy,.nur-klein{display:none}
+@media(max-width:980px){span.nur-klein{display:inline}p.nur-klein{display:block}}
+@media(max-width:767px){.nur-gross{display:none}.nur-handy{display:inline}}
+
+/* Kopfleiste bleibt beim Scrollen oben */
+.et_pb_row_1_tb_header.et_pb_sticky{position:fixed!important;top:0;left:0;right:0;z-index:10010!important;background-image:linear-gradient(180deg,#fff 97%,#003b8c 99%,rgba(255,255,255,0) 100%)!important}
+@media(max-width:980px){.et-l--header{height:70px}.et_pb_section_0_tb_header.et_pb_section{position:fixed!important;top:0;left:0;right:0;margin-top:0!important;z-index:10010}}
+
+.home .et-menu>li>a{color:#003c8c!important}
+@media(max-width:767px){.et_pb_text_1_tb_footer h3{display:inline-block;margin-right:14px}}
+
+@media(max-width:767px){.et-l--header{height:40px}}
+
+/* Popups */
+.popup{position:fixed;left:0;right:0;top:50%;transform:translateY(-50%);z-index:99990;padding:54px 0;background:#2a6ca8 url(../images/anlagen/1200_1200_Slider20.jpg) center/cover no-repeat;box-sizing:border-box}
+.popup__karte{position:relative;width:80%;max-width:1080px;margin:0 auto;background:#fff;box-shadow:0 2px 18px rgba(0,0,0,.3)}
+.popup__text{max-height:calc(100vh - 200px);overflow-y:auto;padding:20px;box-sizing:border-box}
+.popup__text h2{color:navy;font-weight:500;padding:0 56px 10px 0;hyphens:auto}
+.popup__text p{padding-bottom:1em;overflow-wrap:anywhere;hyphens:auto}.popup__text p:last-child{padding-bottom:0}
+.popup__text a{color:#003b8c}
+.popup__zu{position:absolute;top:16px;right:24px;z-index:1;width:40px;height:40px;padding:0;border:0;background:none;color:navy;cursor:pointer;font:400 36px/40px ETmodules}
+.popup__zu:before{content:"\51"}
+@media(max-width:767px){.popup{padding:40px 0}.popup__karte{width:84%}.popup__text{max-height:min(30em,calc(100vh - 160px))}.popup__zu{top:12px;right:12px}}
+[data-popup]{cursor:pointer}
+:focus-visible{outline:2px solid #003b8c;outline-offset:3px}
+
+/* Bilder mit angeschnittener Ecke */
+.eckbild{position:relative;height:280px;overflow:hidden;margin-bottom:0}
+.eckbild__foto{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover}
+.eckbild__ecke{position:absolute;top:0;height:100%!important;width:auto!important;max-width:none!important}
+.eckbild--rechts .eckbild__ecke{right:0}.eckbild--links .eckbild__ecke{left:0}
+@media(max-width:980px){.eckbild{width:280px;margin-left:auto!important;margin-right:auto!important}.eckbild__ecke{display:none}}
+
+/* Slider */
+.et_pb_slider .et_pb_slide{display:none!important}
+.et_pb_slider .et_pb_slide.et-pb-active-slide{display:flex!important;opacity:1;animation:folie .6s}
+.et_pb_slider:not(.laeuft) .et_pb_slide:first-child{display:flex!important}
+@keyframes folie{from{opacity:.3}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+
+/* Ueberschriften auf dem Handy und Tablet */
+@media(max-width:767px){.home .et_pb_slide_content,.page-id-432 .et_pb_slide_content,.home #technik h2,.home .et_pb_blurb_description p{text-align:center!important}}
+@media(max-width:980px){.page-id-643 #main-content .et_pb_text h2{text-align:center}}
+
+/* Nachrichten: Titel lag im Original unter der Kopfleiste */
+.single #main-content,.archive #main-content{padding-top:80px}
+.nach-oben{position:fixed;right:0;bottom:125px;z-index:99999;width:40px;height:40px;padding:0;border:0;border-radius:5px 0 0 5px;background:rgba(0,0,0,.4);color:#fff;font:400 30px/40px ETmodules;cursor:pointer}
+.nach-oben:before{content:"\32"}
+.nicht-gefunden{width:80%;max-width:1080px;margin:0 auto;padding:190px 0 120px}
+
+/* Sprinkleranlagen: zwei Bilder fehlten auf Tablet und Handy (zeigten auf dev.arasti.de) */
+@media(max-width:980px){
+.page-id-432 #main-content .et_pb_image_1.et_pb_image{background:url(../images/anlagen/1200_1200_Slider13.jpg) center/cover no-repeat!important;text-align:left!important;align-items:flex-start!important}
+.page-id-432 #main-content .et_pb_image_2.et_pb_image{background:url(../images/anlagen/1200_1200_Slider10.jpg) center/cover no-repeat!important;text-align:right!important;align-items:flex-end!important}}
+
+/* Handy: lange Woerter trennen, Siegel im Fuss passen in die Breite */
+@media(max-width:767px){
+#main-content h1,#main-content h2,#main-content h3{hyphens:auto;overflow-wrap:break-word}
+.et_pb_row_1_tb_footer{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.et_pb_row_1_tb_footer .et_pb_image{max-width:100%}}
